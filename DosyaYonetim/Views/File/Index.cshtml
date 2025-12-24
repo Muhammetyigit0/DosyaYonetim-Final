@@ -1,0 +1,157 @@
+﻿@using DosyaYonetim.ViewModels
+
+@{
+    Layout = "_LayoutAdmin";
+}
+@model List<FileViewModel>
+
+@section CardHeader {
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <h1>Dosya Listesi</h1>
+        <a asp-action="Add" class="btn btn-primary">
+            <i class="bi bi-file-earmark-plus-fill me-2"></i>Yeni Dosya
+        </a>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info text-center mb-2">Henüz dosya eklenmemiş.</div>
+}
+
+<table class="table table-hover table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <td>Id</td>
+            <td>Dosya Adı</td>
+            <td>Klasör</td>
+            <td>Kategori</td>
+            <td>Boyut</td>
+            <td>Durumu</td>
+            <td>İşlemler</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr id="file-@item.Id">
+                <td>@item.Id</td>
+                <td>@item.DisplayName <br /> @item.FileName</td>
+                <td>@item.FolderName</td>
+                <td>@item.ContentCategory</td>
+                <td>@(item.FileSize / 1024) KB</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success text-white">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger text-white">Pasif</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Düzenle</a>
+                    <a asp-action="Download" asp-route-id="@item.Id" class="btn btn-info btn-sm">İndir</a>
+                    <button class="btn btn-danger btn-sm delete-btn" data-id="@item.Id">Sil</button>
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+                    <!-- Silme Onay Modali -->
+                    <div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Onayla</h5>
+                                </div>
+
+                                <div class="modal-body">
+                                    Bu dosyayı silmek istediğinize emin misiniz?
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                                    <button id="confirmDeleteBtn" class="btn btn-danger">Evet, Eminim</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="deleteAlert" class="alert alert-success d-none mt-3"></div>
+
+
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let deleteId = 0;
+
+    $(document).ready(function () {
+
+        // Sil butonuna tıklanınca modal açılır
+        $(".delete-btn").click(function () {
+            deleteId = $(this).data("id");
+            $("#deleteConfirmModal").modal("show");
+        });
+
+        // Eminim butonuna tıklanınca silme işlemi yapılır
+        $("#confirmDeleteBtn").click(function () {
+
+            let row = $("#file-" + deleteId);
+
+            $.ajax({
+                url: "/File/DeleteAJAX",
+                type: "POST",
+                data: { id: deleteId },
+                success: function (res) {
+                    if (res.success) {
+                        row.fadeOut(300, () => row.remove());
+
+                        $("#deleteAlert")
+                            .removeClass("d-none")
+                            .addClass("alert-success")
+                            .text("Dosya başarıyla silindi.");
+
+                        setTimeout(() => {
+                            $("#deleteAlert").addClass("d-none");
+                        }, 2000);
+
+                        $("#deleteConfirmModal").modal("hide");
+                    }
+                    else {
+                        $("#deleteAlert")
+                            .removeClass("d-none")
+                            .addClass("alert-danger")
+                            .text(res.message);
+
+                        setTimeout(() => {
+                            $("#deleteAlert").addClass("d-none");
+                        }, 2000);
+
+                        $("#deleteConfirmModal").modal("hide");
+                    }
+                },
+                error: function () {
+                    $("#deleteAlert")
+                        .removeClass("d-none")
+                        .addClass("alert-danger")
+                        .text("Silme işlemi sırasında bir hata oluştu.");
+
+                    setTimeout(() => {
+                        $("#deleteAlert").addClass("d-none");
+                    }, 2000);
+
+                    $("#deleteConfirmModal").modal("hide");
+                }
+            });
+        });
+
+    });
+
+</script>

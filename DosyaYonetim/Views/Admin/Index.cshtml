@@ -1,0 +1,122 @@
+﻿@{
+    Layout = "_LayoutAdmin";
+}
+
+@section CardHeader {
+    <h1>Gösterge Paneli</h1>
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Toplam Kullanıcı</h5>
+                <p class="card-text display-6">@ViewBag.TotalUsers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Toplam Dosya</h5>
+                <p class="card-text display-6">@ViewBag.TotalFiles</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Disk Kullanımı</h5>
+                <p class="card-text display-6">@ViewBag.TotalKB KB</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-broadcast text-danger me-2"></i>Canlı İşlemler</h5>
+                <span id="connectionStatus" class="badge bg-secondary">Bağlanıyor...</span>
+            </div>
+            <div class="card-body" id="liveOperationsList" style="min-height: 200px; max-height: 400px; overflow-y: auto; background-color: #f8f9fa;">
+                <div id="emptyState" class="text-center text-muted py-5">
+                    <p>Henüz bir işlem gerçekleşmedi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Hub bağlantısını "/general-hub" adresine yapıyoruz
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("/general-hub")
+                .withAutomaticReconnect()
+                .build();
+
+            // Mesaj alma fonksiyonu
+            connection.on("ReceiveMessage", function (message) {
+                // "Henüz işlem yok" yazısını gizle
+                $("#emptyState").hide();
+
+                const now = new Date();
+                const timeString = now.getHours().toString().padStart(2, '0') + ":" +
+                                 now.getMinutes().toString().padStart(2, '0') + ":" +
+                                 now.getSeconds().toString().padStart(2, '0');
+
+                // Yeni işlem satırını oluştur (Başlangıçta gizli)
+                const logItem = $(`
+                    <div class="alert alert-white border shadow-sm mb-2 d-flex justify-content-between align-items-center" style="display:none; border-left: 5px solid #0d6efd !important;">
+                        <div>
+                            <span class="badge bg-light text-dark border me-2">${timeString}</span>
+                            <span>${message}</span>
+                        </div>
+                        <i class="bi bi-check2-circle text-success"></i>
+                    </div>
+                `);
+
+                // Listeye en üstten ekle (prepend)
+                $("#liveOperationsList").prepend(logItem);
+
+                // --- Animasyon Döngüsü ---
+                // 2 saniye FadeIn ile gelir
+                logItem.fadeIn(2000, function () {
+                    // 4 saniye ekranda kalır
+                    setTimeout(() => {
+                        // 2 saniye FadeOut ile gider
+                        logItem.fadeOut(2000, function () {
+                            $(this).remove(); // DOM'dan siler
+
+                            // Eğer hiç mesaj kalmadıysa "boş" uyarısını geri getir
+                            if ($("#liveOperationsList").children().length === 1) { // Sadece emptyState divi kalırsa
+                                $("#emptyState").fadeIn();
+                            }
+                        });
+                    }, 4000);
+                });
+            });
+
+            // Bağlantı Başlatma ve Durum Güncelleme
+            connection.start()
+                .then(function () {
+                    $("#connectionStatus")
+                        .text("Canlı bağlantı açık")
+                        .removeClass("bg-secondary bg-danger")
+                        .addClass("bg-success");
+                })
+                .catch(function (err) {
+                    $("#connectionStatus")
+                        .text("Bağlantı hatası")
+                        .removeClass("bg-secondary bg-success")
+                        .addClass("bg-danger");
+                    return console.error(err.toString());
+                });
+        });
+    </script>
+}

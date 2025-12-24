@@ -1,0 +1,30 @@
+﻿@{
+    Layout = "_LayoutAdmin";
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body">
+                <h5 class="card-title">Dosyalarım</h5>
+                <p class="card-text display-6">@ViewBag.TotalFiles</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-secondary shadow">
+            <div class="card-body">
+                <h5 class="card-title">Klasörlerim</h5>
+                <p class="card-text display-6">@ViewBag.TotalFolders</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-dark shadow">
+            <div class="card-body">
+                <h5 class="card-title">Kullanılan Alan</h5>
+                <p class="card-text display-6">@ViewBag.TotalKB KB</p>
+            </div>
+        </div>
+    </div>
+</div>

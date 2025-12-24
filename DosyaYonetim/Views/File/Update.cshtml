@@ -1,0 +1,63 @@
+﻿@using DosyaYonetim.ViewModels
+@model FileViewModel
+@{
+    Layout = "_LayoutAdmin";
+}
+
+@section CardHeader {
+    <h1>Dosya Güncelle</h1>
+}
+
+<div class="row">
+    <div class="col-md-5">
+
+        <form asp-action="Update" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="DisplayName"></label>
+                <input asp-for="DisplayName" class="form-control" />
+                <span asp-validation-for="DisplayName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ContentCategory"></label>
+                <select asp-for="ContentCategory" class="form-control" asp-items="Model.ContentCategoryList"></select>
+                <span asp-validation-for="ContentCategory" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FolderId"></label>
+                <select asp-for="FolderId" class="form-control" asp-items="Model.FolderList"></select>
+                <span asp-validation-for="FolderId" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button class="btn btn-primary"><i class="bi bi-save"></i> Kaydet</button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="col-md-4">
+        <h5>Mevcut Dosya</h5>
+
+        @if (Model.ContentCategory == "Resim")
+        {
+            <img src="~/uploads/@Model.FileName" class="img-fluid rounded border" style="max-height: 250px;" />
+        }
+        else
+        {
+            <div class="alert alert-secondary">
+                Mevcut dosya: <strong>@Model.FileName</strong>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,49 @@
+﻿@using DosyaYonetim.ViewModels
+﻿@{
+Layout = "_LayoutAdmin";
+}
+@model FolderViewModel
+@section CardHeader {
+    <h1>Klasör Ekle</h1>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Folder" asp-action="Add" method="post">
+
+            <div class="mb-2">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span class="text-danger" asp-validation-for="Name"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="Description"></label>
+                <input asp-for="Description" class="form-control" />
+                <span class="text-danger" asp-validation-for="Description"></span>
+            </div>
+
+            <div class="mb-2">
+                <label asp-for="ParentFolderId"> </label>
+                <select asp-for="ParentFolderId" class="form-control" asp-items="@ViewBag.Folders">
+                    <option value="0">Üst klasör olmasın</option>
+                </select>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Kaydet
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

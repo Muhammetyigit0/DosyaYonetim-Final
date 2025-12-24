@@ -1,0 +1,56 @@
+﻿@using DosyaYonetim.ViewModels
+@model FileViewModel
+@{
+    Layout = "_LayoutAdmin";
+}
+
+@section CardHeader {
+    <h1>Dosya Ekle</h1>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Add" asp-controller="File" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label asp-for="DisplayName" class="form-label"></label>
+                <input asp-for="DisplayName" class="form-control" />
+                <span asp-validation-for="DisplayName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DownloadFile" class="form-label"></label>
+                <input asp-for="DownloadFile" class="form-control" type="file" />
+                <span asp-validation-for="DownloadFile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ContentCategory" class="form-label"></label>
+                <select asp-for="ContentCategory" class="form-control" asp-items="Model.ContentCategoryList">
+                    <option value="">Kategori Seçiniz</option>
+                </select>
+                <span asp-validation-for="ContentCategory" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FolderId" class="form-label"></label>
+                <select asp-for="FolderId" class="form-control" asp-items="Model.FolderList">
+                    <option value="">Klasör Seçiniz</option>
+                </select>
+                <span asp-validation-for="FolderId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Kaydet
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

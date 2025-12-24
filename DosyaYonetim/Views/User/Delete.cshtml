@@ -1,0 +1,70 @@
+﻿@using DosyaYonetim.ViewModels
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Kullanıcı Sil";
+}
+@model UserViewModel
+
+@section CardHeader {
+    <div class="d-flex align-items-center mb-4 text-danger">
+        <i class="bi bi-trash-fill fs-1 me-3"></i>
+        <div>
+            <h2 class="mb-0 fw-bold">Kullanıcıyı Sil</h2>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+
+        
+
+        <div class="alert alert-danger border-danger border-start border-4 mb-4" role="alert">
+            <div class="d-flex">
+                <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+                <div>
+                    <h5 class="alert-heading fw-bold">Emin misiniz?</h5>
+                    <p class="mb-0">
+                        <strong>@Model.UserName</strong> (@Model.Role) kullanıcısını silmek üzeresiniz.
+                        Bu işlem onaylandığında, kullanıcıya ait <u>tüm klasörler ve dosyalar</u> veritabanından ve diskten kalıcı olarak silinecektir.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h6 class="text-uppercase text-muted small fw-bold mb-3">Silinecek Hesap Bilgileri</h6>
+            <ul class="list-unstyled">
+                <li class="mb-2">
+                    <span class="fw-bold text-dark" style="width: 120px; display: inline-block;">Kullanıcı Adı:</span>
+                    @Model.UserName
+                </li>
+                <li class="mb-2">
+                    <span class="fw-bold text-dark" style="width: 120px; display: inline-block;">E-Posta:</span>
+                    @Model.Email
+                </li>
+                <li class="mb-2">
+                    <span class="fw-bold text-dark" style="width: 120px; display: inline-block;">Rol:</span>
+                    @Model.Role
+                </li>
+            </ul>
+        </div>
+
+        <hr class="my-4" />
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="d-flex align-items-center gap-3">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i> Evet, Hesabı Sil
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Vazgeç
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>

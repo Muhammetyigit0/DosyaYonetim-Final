@@ -1,0 +1,80 @@
+﻿@using DosyaYonetim.ViewModels
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Kullanıcı Güncelle";
+}
+@model UserViewModel
+
+@section CardHeader {
+    <h1>Kullanıcı Güncelle</h1>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Update" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ProfilePictureUrl" />
+
+            @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+            {
+                <div class="mb-3 text-center">
+                    <label class="form-label d-block fw-bold">Mevcut Resim</label>
+                    <img src="@Model.ProfilePictureUrl" alt="Profil Resmi"
+                         class="img-thumbnail rounded-circle"
+                         style="width: 100px; height: 100px; object-fit: cover;" />
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span class="text-danger" asp-validation-for="UserName"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span class="text-danger" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" value="" class="form-control" placeholder="Değiştirmek istemiyorsanız boş bırakın" />
+                <span class="text-muted small">Şifre değişmeyecekse bu alanı boş geçiniz.</span>
+                <span class="text-danger" asp-validation-for="Password"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label"></label>
+                <select asp-for="Role" class="form-select" asp-items="@ViewBag.Roles">
+                    <option value="">-- Rol Seçiniz --</option>
+                </select>
+                <span class="text-danger" asp-validation-for="Role"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProfileImage" class="form-label">Yeni Profil Resmi (Opsiyonel)</label>
+                <input type="file" asp-for="ProfileImage" class="form-control" accept="image/*" />
+                <span class="text-danger" asp-validation-for="ProfileImage"></span>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-warning text-white">
+                    <i class="bi bi-pencil-square"></i> Güncelle
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

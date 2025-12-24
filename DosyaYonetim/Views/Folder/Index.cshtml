@@ -1,0 +1,54 @@
+﻿@using DosyaYonetim.ViewModels
+﻿@{
+Layout = "_LayoutAdmin";
+}
+@section CardHeader {
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <h1>Kullanıcı Listesi</h1>
+        <a asp-action="Add" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill me-2"></i>Yeni Klasör
+        </a>
+    </div>
+}
+
+@model List<FolderViewModel>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info text-center mb-2">Henüz klasör eklenmemiş.</div>
+}
+<table class="table table-hover table-striped align-middle">
+        <thead class="table-dark">
+        <tr>
+            <td>Id</td>
+            <td>Klasör Adı</td>
+            <td>Açıklama</td>
+            <td>Durumu</td>
+            <td>İşlemler</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span class="badge bg-success text-white">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger text-white">Pasif</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Update" asp-controller="Folder" class="btn btn-primary btn-sm" asp-route-id="@item.Id">Düzenle</a>
+                    <a asp-action="Delete" asp-controller="Folder" class="btn btn-danger btn-sm" asp-route-id="@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
